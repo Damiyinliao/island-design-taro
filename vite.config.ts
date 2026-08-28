@@ -17,7 +17,10 @@ export default defineConfig({
     dts({
       entryRoot: 'src',
       tsconfigPath: './tsconfig.json',
-      cleanVueFileName: true,
+      copyDtsFiles: true,
+      // Keep `index.vue.d.ts` separate from the public `index.d.ts` wrapper.
+      // Flattening both names makes vite-plugin-dts concatenate incompatible declarations.
+      cleanVueFileName: false,
     }),
   ],
   build: {

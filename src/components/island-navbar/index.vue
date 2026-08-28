@@ -31,28 +31,42 @@
   </view>
 </template>
 
+<script lang="ts">
+import { defineComponent } from 'vue'
+
+export default defineComponent({
+  name: 'IslandNavbar',
+})
+</script>
+
 <script lang="ts" setup>
 import Taro, { getCurrentPages } from '@tarojs/taro'
 import { computed, onMounted, ref } from 'vue'
-import type { IslandNavbarProps } from './types'
 
-defineOptions({
-  name: 'IslandNavbar',
-})
-
-const props = withDefaults(defineProps<IslandNavbarProps>(), {
-  backIcon: true,
-  background: 'transparent',
-  placeholder: true,
-  showHomeIcon: false,
-  homeUrl: '',
-})
+const props = withDefaults(
+  defineProps<{
+    title?: string
+    backIcon?: boolean
+    showHomeIcon?: boolean
+    background?: string
+    placeholder?: boolean
+    homeUrl?: string
+    backFunc?: () => void
+  }>(),
+  {
+    backIcon: true,
+    background: 'transparent',
+    placeholder: true,
+    showHomeIcon: false,
+    homeUrl: '',
+  },
+)
 
 const emit = defineEmits<{
-  back: []
-  'title-click': []
-  'home-click': []
-  load: [navbarHeight: number]
+  (event: 'back'): void
+  (event: 'title-click'): void
+  (event: 'home-click'): void
+  (event: 'load', navbarHeight: number): void
 }>()
 
 const navPaddingLeft = ref(20)

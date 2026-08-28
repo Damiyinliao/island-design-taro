@@ -14,27 +14,41 @@
   </view>
 </template>
 
-<script lang="ts" setup>
-import { computed } from 'vue'
-import type { IslandTextProps } from './types'
+<script lang="ts">
+import { defineComponent } from 'vue'
 
-defineOptions({
+export default defineComponent({
   name: 'IslandText',
 })
+</script>
 
-const props = withDefaults(defineProps<IslandTextProps>(), {
-  color: '#181818',
-  weight: 500,
-  size: 28,
-  lineCount: 1,
-  isActive: false,
-  activeColor: '',
-})
+<script lang="ts" setup>
+import { computed } from 'vue'
+
+const props = withDefaults(
+  defineProps<{
+    color?: string
+    weight?: number
+    size?: number
+    lineCount?: number
+    isActive?: boolean
+    activeColor?: string
+    text?: string
+  }>(),
+  {
+    color: '#181818',
+    weight: 500,
+    size: 28,
+    lineCount: 1,
+    isActive: false,
+    activeColor: '',
+  },
+)
 
 const textWrapperStyle = computed(() => ({
   color: props.isActive ? props.activeColor || props.color : props.color,
   fontWeight: props.weight,
   fontSize: `${props.size}rpx`,
-  WebkitLineClamp: props.lineCount > 0 ? props.lineCount : 'unset',
+  WebkitLineClamp: props.lineCount > 0 ? props.lineCount : undefined,
 }))
 </script>

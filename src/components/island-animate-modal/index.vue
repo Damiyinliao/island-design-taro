@@ -30,26 +30,37 @@
   </view>
 </template>
 
-<script setup lang="ts">
-import { nextTick, ref, watch } from 'vue'
-import type { IslandAnimateModalProps } from './types'
+<script lang="ts">
+import { defineComponent } from 'vue'
 
-defineOptions({
+export default defineComponent({
   name: 'IslandAnimateModal',
 })
+</script>
 
-const props = withDefaults(defineProps<IslandAnimateModalProps>(), {
+<script setup lang="ts">
+import { nextTick, ref, watch } from 'vue'
+
+const props = withDefaults(
+  defineProps<{
+    visible: boolean
+    keepMaskOnLeave?: boolean
+    showClose?: boolean
+    zIndex?: number
+  }>(),
+  {
   keepMaskOnLeave: false,
   showClose: true,
   zIndex: 9999,
-})
+  },
+)
 
 const emit = defineEmits<{
-  'update:visible': [visible: boolean]
-  maskClick: []
-  close: []
-  afterEnter: []
-  afterLeave: []
+  (event: 'update:visible', visible: boolean): void
+  (event: 'maskClick'): void
+  (event: 'close'): void
+  (event: 'afterEnter'): void
+  (event: 'afterLeave'): void
 }>()
 
 const modalVisible = ref(false)

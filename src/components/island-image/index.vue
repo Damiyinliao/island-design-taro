@@ -13,25 +13,39 @@
   </view>
 </template>
 
+<script lang="ts">
+import { defineComponent } from 'vue'
+
+export default defineComponent({
+  name: 'IslandImage',
+})
+</script>
+
 <script lang="ts" setup>
 import type { CommonEvent } from '@tarojs/components'
 import Taro from '@tarojs/taro'
 import { computed, ref, watch } from 'vue'
-import type { IslandImageProps } from './types'
 
-defineOptions({
-  name: 'IslandImage',
-})
-
-const props = withDefaults(defineProps<IslandImageProps>(), {
-  radius: 0,
-  mode: 'widthFix',
-  preview: false,
-})
+const props = withDefaults(
+  defineProps<{
+    size?: number
+    width?: number | string
+    height?: number
+    radius?: number | string
+    src?: string
+    mode?: 'scaleToFill' | 'aspectFit' | 'aspectFill' | 'widthFix' | 'heightFix' | 'top' | 'bottom' | 'center' | 'left' | 'right' | 'top left' | 'top right' | 'bottom left' | 'bottom right'
+    preview?: boolean
+  }>(),
+  {
+    radius: 0,
+    mode: 'widthFix',
+    preview: false,
+  },
+)
 
 const emit = defineEmits<{
-  load: [detail: CommonEvent['detail']]
-  error: [detail: CommonEvent['detail']]
+  (event: 'load', detail: CommonEvent['detail']): void
+  (event: 'error', detail: CommonEvent['detail']): void
 }>()
 
 const wrapperHeight = computed(() => {
