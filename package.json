@@ -1,6 +1,6 @@
 {
   "name": "island-design-taro",
-  "version": "0.0.5",
+  "version": "0.1.0",
   "description": "Island Design components for Taro Vue.",
   "type": "module",
   "main": "./dist/index.cjs",
