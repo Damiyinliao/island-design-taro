@@ -1,0 +1,35 @@
+.island-scroll__scroll {
+  height: var(--island-scroll-height);
+}
+
+.island-scroll__more {
+  text-align: center;
+  padding: 15rpx 0 40rpx;
+}
+
+.island-scroll__loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12rpx 0;
+}
+
+.island-scroll__spinner {
+  width: 24rpx;
+  height: 24rpx;
+  border: 3rpx solid #ddd;
+  border-top-color: #666;
+  border-radius: 50%;
+  animation: island-scroll-spin 1s linear infinite;
+  margin-right: 8rpx;
+}
+
+.island-scroll__placeholder {
+  height: calc(var(--bottom-tabbar-height) + env(safe-area-inset-bottom, 0px));
+}
+
+@keyframes island-scroll-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -1,0 +1,30 @@
+.island-tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  background: white;
+  padding-bottom: env(safe-area-inset-bottom);
+  height: 100rpx;
+  z-index: 100;
+}
+
+.island-tabbar__item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #777;
+  font-size: 22rpx;
+}
+
+.island-tabbar__item--active {
+  color: #146780;
+}
+
+.island-tabbar__icon {
+  width: 50rpx;
+  height: 50rpx;
+}

@@ -1,0 +1,33 @@
+.island-cart {
+  display: inline-flex;
+  position: relative;
+}
+
+.island-cart__icon {
+  width: 50rpx;
+  height: 50rpx;
+}
+
+.island-cart__badge {
+  position: absolute;
+  top: -14rpx;
+  right: -18rpx;
+  background: #d33;
+  border-radius: 20rpx;
+  color: #fff;
+  font-size: 20rpx;
+  padding: 0 8rpx;
+}
+
+.island-cart--swing {
+  animation: island-cart-swing 0.35s ease;
+}
+
+@keyframes island-cart-swing {
+  25% {
+    transform: rotate(-10deg);
+  }
+  75% {
+    transform: rotate(10deg);
+  }
+}

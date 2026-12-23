@@ -1,9 +1,23 @@
+import { catalog } from './src/catalog'
 import { resolve } from 'node:path'
 import vue from '@vitejs/plugin-vue'
 import dts from 'vite-plugin-dts'
 import { defineConfig } from 'vite'
 
-const taroElements = ['view', 'image', 'text', 'button', 'block', 'scroll-view', 'swiper', 'swiper-item']
+const taroElements = [
+  'view',
+  'image',
+  'text',
+  'button',
+  'block',
+  'scroll-view',
+  'swiper',
+  'swiper-item',
+  'map',
+  'canvas',
+  'input',
+  'grid-view',
+]
 
 export default defineConfig({
   plugins: [
@@ -31,10 +45,12 @@ export default defineConfig({
         index: resolve(__dirname, 'src/index.ts'),
         'component-list': resolve(__dirname, 'src/component-list.ts'),
         resolver: resolve(__dirname, 'src/resolver.ts'),
-        'components/island-animate-modal/index': resolve(__dirname, 'src/components/island-animate-modal/index.ts'),
-        'components/island-image/index': resolve(__dirname, 'src/components/island-image/index.ts'),
-        'components/island-navbar/index': resolve(__dirname, 'src/components/island-navbar/index.ts'),
-        'components/island-text/index': resolve(__dirname, 'src/components/island-text/index.ts'),
+        ...Object.fromEntries(
+          catalog.map(({ path }) => [
+            'components/' + path + '/index',
+            resolve(__dirname, 'src/components', path, 'index.ts'),
+          ])
+        ),
       },
       formats: ['es', 'cjs'],
       cssFileName: 'style',

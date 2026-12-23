@@ -1,0 +1,41 @@
+.island-close-icon-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.island-close-icon-button:active {
+  transform: scale(0.95);
+}
+.island-close-icon-button {
+  width: 92.31rpx;
+  height: 92.31rpx;
+  border-radius: 21.15rpx;
+  background: #f5f5f5;
+  border: 2rpx solid #ffffff;
+  box-shadow:
+    -5.77rpx -5.77rpx 5.77rpx #ffffff,
+    3.85rpx 3.85rpx 7.69rpx rgba(0, 0, 0, 0.2);
+}
+.island-close-icon-button__icon {
+  width: 46rpx;
+  height: 46rpx;
+}
+.island-close-icon-button__power {
+  position: relative;
+  box-sizing: border-box;
+  width: 46rpx;
+  height: 46rpx;
+  border: 4rpx solid #383838;
+  border-top-color: transparent;
+  border-radius: 50%;
+}
+.island-close-icon-button__power::after {
+  position: absolute;
+  content: '';
+  top: -4rpx;
+  left: 50%;
+  width: 4rpx;
+  height: 22rpx;
+  background: #383838;
+  transform: translateX(-50%);
+}

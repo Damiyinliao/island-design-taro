@@ -1,0 +1,25 @@
+.island-waterfall-item {
+  overflow: hidden;
+  border-radius: 16rpx;
+  break-inside: avoid;
+  margin-bottom: 18rpx;
+}
+
+.island-waterfall-item__image {
+  width: 100%;
+  background: #f2f2f2;
+  display: block;
+}
+
+.island-waterfall-item__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #888;
+  font-size: 22rpx;
+  margin-top: 12rpx;
+}
+
+.island-waterfall-item__info {
+  padding: 16rpx;
+}

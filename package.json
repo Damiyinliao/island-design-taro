@@ -1,6 +1,6 @@
 {
   "name": "island-design-taro",
-  "version": "0.0.4",
+  "version": "0.0.5",
   "description": "Island Design components for Taro Vue.",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -29,49 +29,23 @@
       "import": "./dist/resolver.js",
       "require": "./dist/resolver.cjs"
     },
-    "./components/island-animate-modal": {
-      "types": "./dist/components/island-animate-modal/index.d.ts",
-      "import": "./dist/components/island-animate-modal/index.js",
-      "require": "./dist/components/island-animate-modal/index.cjs"
-    },
-    "./components/island-animate-modal/style.css": {
-      "types": "./dist/style.css.d.ts",
-      "default": "./dist/style.css"
-    },
-    "./components/island-image": {
-      "types": "./dist/components/island-image/index.d.ts",
-      "import": "./dist/components/island-image/index.js",
-      "require": "./dist/components/island-image/index.cjs"
-    },
-    "./components/island-image/style.css": {
-      "types": "./dist/style.css.d.ts",
-      "default": "./dist/style.css"
-    },
-    "./components/island-navbar": {
-      "types": "./dist/components/island-navbar/index.d.ts",
-      "import": "./dist/components/island-navbar/index.js",
-      "require": "./dist/components/island-navbar/index.cjs"
-    },
-    "./components/island-navbar/style.css": {
-      "types": "./dist/style.css.d.ts",
-      "default": "./dist/style.css"
-    },
-    "./components/island-text": {
-      "types": "./dist/components/island-text/index.d.ts",
-      "import": "./dist/components/island-text/index.js",
-      "require": "./dist/components/island-text/index.cjs"
-    },
-    "./components/island-text/style.css": {
-      "types": "./dist/style.css.d.ts",
-      "default": "./dist/style.css"
-    },
     "./style.css": {
+      "types": "./dist/style.css.d.ts",
+      "default": "./dist/style.css"
+    },
+    "./components/*": {
+      "types": "./dist/components/*/index.d.ts",
+      "import": "./dist/components/*/index.js",
+      "require": "./dist/components/*/index.cjs"
+    },
+    "./components/*/style.css": {
       "types": "./dist/style.css.d.ts",
       "default": "./dist/style.css"
     }
   },
   "scripts": {
     "build": "vite build",
+    "test": "pnpm run build && node scripts/check-components.cjs",
     "typecheck": "vue-tsc --noEmit",
     "release:npm": "powershell -ExecutionPolicy Bypass -File ./scripts/publish-npm.ps1",
     "prepublishOnly": "pnpm run typecheck && pnpm run build"

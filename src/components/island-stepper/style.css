@@ -1,0 +1,34 @@
+.island-stepper {
+  display: inline-flex;
+  align-items: center;
+  font-size: 24rpx;
+  --step-size: 44rpx;
+}
+.island-stepper--normal {
+  --step-size: 56rpx;
+  font-size: 28rpx;
+}
+.island-stepper--large {
+  --step-size: 66rpx;
+  font-size: 32rpx;
+}
+.island-stepper button,
+.island-stepper input {
+  width: var(--step-size);
+  height: var(--step-size);
+  padding: 0;
+  font-size: inherit;
+  line-height: var(--step-size);
+  text-align: center;
+  border-radius: 0;
+}
+.island-stepper input {
+  width: calc(var(--step-size) * 1.5);
+  background: white;
+}
+.island-stepper button {
+  background: #f2f2f2;
+}
+.island-stepper button::after {
+  border: 0;
+}

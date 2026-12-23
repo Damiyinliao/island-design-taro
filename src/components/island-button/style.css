@@ -1,0 +1,15 @@
+.island-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: solid currentColor;
+  line-height: 2.5;
+}
+
+.island-button::after {
+  border: none;
+}
+
+.island-button[disabled] {
+  opacity: 0.5;
+}

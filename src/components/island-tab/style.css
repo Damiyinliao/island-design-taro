@@ -1,0 +1,54 @@
+.island-tab__list {
+  display: flex;
+  box-sizing: border-box;
+}
+.island-tab__list--big {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 2000;
+  justify-content: space-evenly;
+  font-size: 32rpx;
+  color: #3d3d3d;
+  --island-tab-color: #184e8a;
+}
+.island-tab__list--small {
+  padding: 0 32rpx;
+  gap: 20rpx;
+  font-size: 28rpx;
+  color: #b0b0b0;
+  --island-tab-color: #146780;
+}
+.island-tab__list--border {
+  border-bottom: 1rpx solid #d8d8d8;
+}
+
+.island-tab__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.island-tab__item--active {
+  color: var(--island-tab-color);
+}
+.island-tab__item::after {
+  position: absolute;
+  content: '';
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 6rpx;
+  transform: scaleX(0);
+  transition: transform 0.25s;
+  background: var(--island-tab-color);
+}
+.island-tab__item--active::after {
+  transform: scaleX(1);
+}
+
+.island-tab__list--small .island-tab__item::after {
+  width: 80%;
+  left: 10%;
+  height: 8rpx;
+  border-radius: 36rpx;
+}

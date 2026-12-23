@@ -1,0 +1,7 @@
+.island-scroll-row .scroll-wrapper {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  height: var(--island-scroll-row-height);
+  white-space: nowrap;
+}

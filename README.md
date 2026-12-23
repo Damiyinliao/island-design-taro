@@ -1,6 +1,6 @@
 ﻿# island-design-taro
 
-Taro Vue 组件库。
+Taro Vue 组件库。查看[组件来源、迁移对照和本地联调步骤](./MIGRATION.md)。
 
 ## 安装
 
@@ -145,7 +145,7 @@ import 'island-design-taro/style.css'
 | `showHomeIcon` | `boolean` | `false` | 当前页面栈为 1 时是否展示首页按钮 |
 | `background` | `string` | `transparent` | 导航栏背景 |
 | `placeholder` | `boolean` | `true` | 是否保留导航栏占位高度 |
-| `homeUrl` | `string` | `/pages/index/index` | 首页按钮跳转地址 |
+| `homeUrl` | `string` | `''` | 首页按钮跳转地址，需要指定已注册的 tabBar 页面 |
 | `backFunc` | `() => void` | - | 自定义返回逻辑 |
 
 ## IslandNavbar Events

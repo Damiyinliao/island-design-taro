@@ -1,0 +1,98 @@
+@charset "UTF-8";
+/* 蒙层样式 */
+.island-modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+/* 模态框样式 */
+.island-modal-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 10000;
+  width: 80%;
+  overflow: hidden;
+  background-color: #fff;
+  border-radius: 24rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.33);
+  transform: translate(-50%, -50%);
+}
+.island-modal-container__inner {
+  position: relative;
+  padding: 30rpx;
+}
+
+.island-modal-header__title {
+  padding: 20rpx 0;
+  font-size: 32rpx;
+  font-weight: bold;
+  text-align: center;
+}
+
+.island-modal-body {
+  margin: 20rpx 0;
+}
+
+.island-modal-default-button {
+  float: right;
+}
+
+.island-modal-footer {
+  position: relative;
+}
+.island-modal-footer__content {
+  display: flex;
+  border-top: 2rpx solid #f1f1f1;
+}
+.island-modal-footer__btn {
+  flex: 1;
+  padding: 30rpx 0;
+  font-size: 32rpx;
+  font-weight: bold;
+  text-align: center;
+}
+.island-modal-footer__btn:last-child {
+  color: #576b95;
+  border-left: 2rpx solid #f1f1f1;
+}
+.island-modal-footer__btn:active {
+  background-color: #f1f1f1;
+}
+
+/* 动画样式 */
+.island-modal-enter {
+  animation: island-modal-fade-in 0.4s ease forwards;
+}
+
+.island-modal-leave {
+  animation: island-modal-fade-out 0.4s ease forwards;
+}
+
+@keyframes island-modal-fade-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+@keyframes island-modal-fade-out {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+}

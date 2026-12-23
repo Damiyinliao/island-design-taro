@@ -1,0 +1,35 @@
+.island-skeleton-card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+  width: var(--island-skeleton-card-width);
+  min-height: var(--island-skeleton-card-height);
+  padding: 16rpx;
+}
+.island-skeleton-card__image {
+  width: 100%;
+  height: 300rpx;
+  background: var(--island-skeleton-card-background);
+}
+.island-skeleton-card__title {
+  width: 90%;
+  height: 32rpx;
+  background: var(--island-skeleton-card-background);
+}
+.island-skeleton-card__line {
+  width: 70%;
+  height: 32rpx;
+  background: var(--island-skeleton-card-background);
+}
+.island-skeleton-card__bar {
+  width: 20%;
+  height: 28rpx;
+  background: var(--island-skeleton-card-background);
+}
+
+.island-skeleton-card__bars {
+  display: flex;
+  justify-content: space-between;
+  margin-top: auto;
+}

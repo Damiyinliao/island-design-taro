@@ -1,0 +1,16 @@
+.island-back-top {
+  position: fixed;
+  bottom: 180rpx;
+  right: 30rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 92rpx;
+  height: 92rpx;
+  font-size: 24rpx;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1333333333);
+  z-index: 90;
+}

@@ -1,0 +1,7 @@
+.island-image-placeholder {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #dcebfa;
+  border: 1px dashed #afc9e5;
+}

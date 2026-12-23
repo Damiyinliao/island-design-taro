@@ -1,14 +1,11 @@
 import type { App } from 'vue'
-import { componentList, components } from './component-list'
-import { IslandAnimateModal, IslandImage, IslandNavbar, IslandText } from './components'
+import { components } from './component-list'
 
-export { IslandAnimateModal, IslandImage, IslandNavbar, IslandText, componentList }
-export type { IslandAnimateModalProps, IslandImageProps, IslandNavbarProps, IslandTextProps } from './components'
+export * from './components'
+export { componentList } from './component-list'
 
 export default {
   install(app: App) {
-    components.forEach((component) => {
-      app.use(component)
-    })
+    components.forEach((component) => app.use(component))
   },
 }

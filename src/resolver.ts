@@ -1,3 +1,5 @@
+import { catalog } from './catalog'
+
 export interface IslandDesignTaroResolverOptions {
   importStyle?: boolean
 }
@@ -15,7 +17,7 @@ interface ComponentResolver {
 
 const packageName = 'island-design-taro'
 const stylePath = `${packageName}/style.css`
-const componentNames = new Set(['IslandAnimateModal', 'IslandImage', 'IslandNavbar', 'IslandText'])
+const componentPaths = new Map<string, string>(catalog.map(({ name, path }) => [name, path]))
 
 export default function IslandDesignTaroResolver(options: IslandDesignTaroResolverOptions = {}): ComponentResolver {
   const { importStyle = true } = options
@@ -23,11 +25,12 @@ export default function IslandDesignTaroResolver(options: IslandDesignTaroResolv
   return {
     type: 'component',
     resolve: (name) => {
-      if (!componentNames.has(name)) return undefined
+      const path = componentPaths.get(name)
+      if (!path) return undefined
 
       return {
         name,
-        from: packageName,
+        from: `${packageName}/components/${path}`,
         sideEffects: importStyle ? stylePath : undefined,
       }
     },

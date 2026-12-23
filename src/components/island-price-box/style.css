@@ -1,0 +1,12 @@
+.island-price-box {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+  white-space: nowrap;
+}
+
+.island-price-box__original {
+  font-size: 0.65em;
+  color: #7f7d7d;
+  text-decoration: line-through;
+}

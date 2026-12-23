@@ -1,0 +1,15 @@
+@keyframes island-stagger-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(var(--island-stagger-enter-offset-x), var(--island-stagger-enter-offset-y), 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+.island-stagger-enter {
+  opacity: 0;
+  animation: island-stagger-enter var(--island-stagger-enter-duration) ease-out var(--island-stagger-enter-delay)
+    forwards;
+}

@@ -1,0 +1,14 @@
+.island-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24rpx;
+  color: #888;
+  padding: 60rpx 0;
+  font-size: 28rpx;
+}
+
+.island-empty__image {
+  width: 240rpx;
+  height: 240rpx;
+}

@@ -1,0 +1,40 @@
+.island-sku {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 9000;
+  display: flex;
+  align-items: flex-end;
+}
+
+.island-sku__panel {
+  width: 100%;
+  box-sizing: border-box;
+  background: white;
+  border-radius: 24rpx 24rpx 0 0;
+  padding: 32rpx 32rpx calc(32rpx + env(safe-area-inset-bottom));
+  text-align: center;
+}
+
+.island-sku__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 24rpx 0;
+}
+
+.island-sku__options {
+  max-height: 36vh;
+  text-align: left;
+}
+
+.island-sku__options button {
+  display: inline-block;
+  margin: 8rpx;
+  font-size: 26rpx;
+}
+
+.island-sku__options .island-sku__selected {
+  color: white;
+  background: #146780;
+}

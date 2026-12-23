@@ -1,0 +1,9 @@
+.island-waterfall-layout {
+  color: #aaa;
+  font-size: 22rpx;
+  text-align: center;
+}
+
+.island-waterfall-layout .island-waterfall-item {
+  text-align: left;
+}

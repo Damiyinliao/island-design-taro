@@ -1,0 +1,12 @@
+.island-footer {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  box-sizing: content-box;
+  padding: var(--island-footer-padding);
+  padding-bottom: var(--island-safe-bottom, env(safe-area-inset-bottom, 0px));
+  background-color: var(--island-footer-background-color);
+}

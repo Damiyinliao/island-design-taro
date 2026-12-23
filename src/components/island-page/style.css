@@ -1,0 +1,26 @@
+@charset "UTF-8";
+.island-page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+.island-page__bg {
+  position: fixed;
+  pointer-events: none;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 100%;
+  background-image: var(--island-page-bg);
+  background-repeat: no-repeat;
+  background-size: 100% auto;
+  opacity: 0.2;
+}
+.island-page__content {
+  position: relative;
+  z-index: 1; /* 插槽内容在模糊背景之上 */
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
