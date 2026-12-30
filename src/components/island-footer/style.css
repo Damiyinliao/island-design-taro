@@ -7,6 +7,6 @@
   align-items: center;
   box-sizing: content-box;
   padding: var(--island-footer-padding);
-  padding-bottom: var(--island-safe-bottom, env(safe-area-inset-bottom, 0px));
+  padding-bottom: var(--island-safe-bottom, env(safe-area-inset-bottom, 0));
   background-color: var(--island-footer-background-color);
 }

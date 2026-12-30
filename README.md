@@ -2,6 +2,29 @@
 
 Taro Vue 组件库。查看[组件来源、迁移对照和本地联调步骤](./MIGRATION.md)。
 
+## 尺寸规范与升级说明
+
+组件以 **750rpx** 为设计稿宽度。750 稿直接取值，375 稿的尺寸乘 2。样式表直接写 rpx，数字尺寸参数按 rpx 解析。支持字符串的尺寸参数可以传入带单位的 CSS 值。
+
+```vue
+<island-image :size="170" :radius="12" />
+<island-tab v-model:tab="current" :tab-list="tabs" :height="80" />
+<island-scroll :height="windowHeight + 'px'" />
+```
+
+以下参数的数字单位从 px 改为 rpx。升级时，原来按 375 屏宽传入的固定数字乘 2。来自系统或布局测量的值请显式拼接 `px`，例如把 IslandNavbar 的 load 事件返回值传给 IslandTab 时使用 `:nav-height="navHeight + 'px'"`。
+
+| 组件 | 变更参数 | 新默认值（rpx） |
+| --- | --- | --- |
+| IslandImage | radius | 0 |
+| IslandPriceBox | textSize | 36 |
+| IslandTab | height、navHeight | 100、0 |
+| IslandScroll | height、tabbarHeight | 600、0 |
+| IslandScrollCol | scrollHeight、padding | 1000、32 |
+| IslandWaterfallLayout | gap、tabbarHeight | 26、0 |
+
+瀑布流 gap 只接受数字。原生网格间距和地图标记由组件内部换算为 px。状态栏、胶囊等系统测量值保留 px。
+
 ## 安装
 
 ```bash

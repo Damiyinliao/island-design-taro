@@ -22,6 +22,7 @@ assert.deepEqual(library.componentList.map(item => item.path).sort(), directorie
 assert.equal(new Set(library.componentList.map(item => item.name)).size, directories.length)
 assert.equal(resolver.resolve('OceanNavbar'), undefined)
 assert.ok(fs.statSync(style).size > 0)
+assert.doesNotMatch(fs.readFileSync(style, 'utf8'), /\dpx\b/i, 'Use rpx for 750-wide design dimensions')
 
 for (const { name, path: slug, component } of library.componentList) {
   const from = 'island-design-taro/components/' + slug

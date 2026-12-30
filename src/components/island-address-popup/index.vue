@@ -3,7 +3,7 @@
     <view class="island-address-popup">
       <IslandMap
         v-if="visible"
-        height="160px"
+        :height="320"
         :longitude="lon"
         :latitude="lat"
         :name="name"

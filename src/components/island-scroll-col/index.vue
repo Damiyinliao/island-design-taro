@@ -1,8 +1,8 @@
 <template>
-  <view class="island-scroll-col" :style="{ padding: padding + 'px' }">
+  <view class="island-scroll-col" :style="{ padding: toCssSize(padding) }">
     <slot name="header" />
     <scroll-view
-      :style="{ height: scrollHeight + 'px' }"
+      :style="{ height: toCssSize(scrollHeight) }"
       scroll-y
       enhanced
       :refresher-enabled="refreshable"
@@ -21,17 +21,19 @@ export default defineComponent({ name: 'IslandScrollCol' })
 </script>
 
 <script setup lang="ts">
+import { toCssSize } from '../../utils/size'
+
 withDefaults(
   defineProps<{
-    scrollHeight?: number
+    scrollHeight?: number | string
     refreshable?: boolean
     refreshing?: boolean
     loading?: boolean
     showLoading?: boolean
-    padding?: number
+    padding?: number | string
     requesting?: boolean
   }>(),
-  { scrollHeight: 500, padding: 16, showLoading: true }
+  { scrollHeight: 1000, padding: 32, showLoading: true }
 )
 const emit = defineEmits(['refresh', 'reachBottom'])
 </script>

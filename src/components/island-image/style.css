@@ -1,4 +1,4 @@
-﻿@keyframes island-image-loading {
+@keyframes island-image-shimmer {
   100% {
     transform: translateX(100%);
   }
@@ -6,36 +6,75 @@
 
 .island-image {
   position: relative;
+  /* 创建局部层叠上下文，避免遮罩和错误插槽覆盖页面浮层 */
+  z-index: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  height: var(--island-image-height);
+  height: var(--island-image-height, auto);
   overflow: hidden;
-}
-
-.island-image__skeleton {
-  position: absolute;
-  top: 0;
-  left: 0;
-  display: block;
-  width: 100%;
-  height: var(--island-image-height);
-  background-color: #f2f2f2;
-}
-
-.island-image__skeleton::after {
-  display: block;
-  width: 100%;
-  height: var(--island-image-height);
-  content: '';
-  background: linear-gradient(90deg, transparent, rgba(225, 225, 225, 0.753), transparent);
-  transform: translateX(-100%);
-  animation: island-image-loading 3s infinite;
 }
 
 .island-image__inner {
   position: relative;
   width: 100%;
-  height: var(--island-image-height);
-  transition: all 0.2s;
+  height: var(--island-image-height, auto);
+  opacity: 0;
+  transition: opacity var(--island-image-fade, 600ms) ease-out;
+}
+
+.island-image__inner--visible {
+  opacity: 1;
+}
+
+.island-image__mask {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  overflow: hidden;
+  background-color: var(--island-image-mask-color, #f2f3f5);
+  opacity: 1;
+  transition: opacity var(--island-image-mask-fade, 750ms) ease-in-out;
+  /* 加载期间遮罩不拦截点击，图片预览等交互保持可用 */
+  pointer-events: none;
+}
+
+.island-image__mask--fade {
+  opacity: 0;
+}
+
+.island-image__mask--hidden {
+  visibility: hidden;
+}
+
+.island-image__mask--hidden::after {
+  animation: none;
+}
+
+.island-image__mask::after {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  content: '';
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: translateX(-100%);
+  animation: island-image-shimmer 1.6s ease-in-out infinite;
+}
+
+.island-image__error {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
 }

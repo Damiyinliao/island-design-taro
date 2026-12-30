@@ -35,6 +35,8 @@ export default defineComponent({ name: 'IslandScroll' })
 </script>
 
 <script setup lang="ts">
+import { toCssSize } from '../../utils/size'
+
 import IslandText from '../island-text'
 
 import { computed, onBeforeUnmount, nextTick, reactive, watch } from 'vue'
@@ -46,15 +48,15 @@ const props = withDefaults(
     loading: boolean
     dataTotal?: number
     dataLen?: number
-    tabbarHeight?: number
-    height?: number
+    tabbarHeight?: number | string
+    height?: number | string
     placeholder?: boolean
     background?: string
-    padding?: string
+    padding?: number | string
     loadDone?: boolean
   }>(),
   {
-    height: 300,
+    height: 600,
     placeholder: true,
     tabbarHeight: 0,
     loadDone: undefined,
@@ -79,10 +81,10 @@ onBeforeUnmount(() => {
 })
 defineExpose({ scrollToTop })
 const rootStyle = computed(() => ({
-  padding: props.padding,
+  padding: toCssSize(props.padding),
   background: props.background,
-  '--island-scroll-height': `${props.height}px`,
-  '--bottom-tabbar-height': `${props.tabbarHeight}px`,
+  '--island-scroll-height': toCssSize(props.height),
+  '--bottom-tabbar-height': toCssSize(props.tabbarHeight),
 }))
 // resetKey改变，代表已经切换了数据源，那么就滑动到顶部
 watch(

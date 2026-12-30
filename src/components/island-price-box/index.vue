@@ -1,5 +1,5 @@
 <template>
-  <view class="island-price-box" :style="{ color: textColor, fontSize: textSize + 'px', fontWeight: textWeight }">
+  <view class="island-price-box" :style="{ color: textColor, fontSize: toCssSize(textSize), fontWeight: textWeight }">
     <slot v-if="showIcon" name="icon"
       ><image v-if="icon" :src="icon" :style="{ width: iconSize + 'rpx', height: iconSize + 'rpx' }" /><text
         v-else
@@ -19,6 +19,8 @@ export default defineComponent({ name: 'IslandPriceBox' })
 </script>
 
 <script setup lang="ts">
+import { toCssSize } from '../../utils/size'
+
 import { computed } from 'vue'
 const props = withDefaults(
   defineProps<{
@@ -29,7 +31,7 @@ const props = withDefaults(
     icon?: string
     iconColor?: string
     iconSize?: number
-    textSize?: number
+    textSize?: number | string
     textWeight?: number
     textColor?: string
     divide?: boolean
@@ -41,7 +43,7 @@ const props = withDefaults(
     showIcon: true,
     iconColor: '#7f7d7d',
     iconSize: 30,
-    textSize: 18,
+    textSize: 36,
     textWeight: 700,
     textColor: '#ff5201',
   }
