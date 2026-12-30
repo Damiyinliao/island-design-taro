@@ -13,7 +13,14 @@
         >
           <view class="island-navbar__back-icon" />
         </view>
-        <view v-if="showHomeButton" class="island-navbar__home" aria-role="button" aria-label="首页" @tap="handleHomeClick">
+        <view
+          v-if="showHomeButton"
+          class="island-navbar__home"
+          :class="{ 'island-navbar__home--solo': !props.backIcon }"
+          aria-role="button"
+          aria-label="首页"
+          @tap="handleHomeClick"
+        >
           <slot name="home">
             <view class="island-navbar__home-icon" />
           </slot>
