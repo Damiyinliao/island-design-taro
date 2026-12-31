@@ -1,12 +1,12 @@
 # npm 发布指南
 
-本文档用于将 `island-design-taro` 的新版本发布到 npm。
+本文档用于将 `@h.w./island-design-taro` 的新版本发布到 npm。
 
 ## 发布前准备
 
 1. 注册并登录 [npm](https://www.npmjs.com/)。
 2. 为 npm 账号启用双重验证（2FA）。
-3. 确认当前账号拥有 `island-design-taro` 的发布权限。
+3. 确认当前账号拥有 `@h.w./island-design-taro` 的发布权限。
 4. 确认需要发布的代码已经保存，并建议先提交到 Git。
 
 ## 推荐方式：使用发布脚本
@@ -14,13 +14,13 @@
 在项目根目录打开 PowerShell，先查看 npm 上的当前版本：
 
 ```powershell
-npm view island-design-taro version
+npm view '@h.w./island-design-taro' version
 ```
 
-每次发布都必须使用一个未发布过的新版本号。例如，npm 上当前是 `0.0.3`，下一版可以使用 `0.0.4`：
+每次发布都必须使用一个未发布过的新版本号。例如，npm 上当前是 `0.1.0`，下一版可以使用 `0.1.1`：
 
 ```powershell
-.\scripts\publish-npm.ps1 -Version 0.0.4
+.\scripts\publish-npm.ps1 -Version 0.1.1
 ```
 
 脚本会依次执行：
@@ -40,13 +40,13 @@ npm view island-design-taro version
 如果只想更新版本并完成检查，不想正式发布：
 
 ```powershell
-.\scripts\publish-npm.ps1 -Version 0.0.4 -DryRun
+.\scripts\publish-npm.ps1 -Version 0.1.1 -DryRun
 ```
 
 如果 Windows 阻止运行 PowerShell 脚本，可以使用：
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\publish-npm.ps1 -Version 0.0.4
+powershell -ExecutionPolicy Bypass -File .\scripts\publish-npm.ps1 -Version 0.1.1
 ```
 
 ## 手动发布方式
@@ -62,7 +62,7 @@ npm login
 npm whoami
 
 # 设置一个尚未发布的新版本号
-npm pkg set version=0.0.4
+npm pkg set version=0.1.1
 
 # 检查并构建
 pnpm run typecheck
@@ -75,16 +75,16 @@ npm pack --dry-run
 npm publish
 
 # 验证发布结果
-npm view island-design-taro version
-npm view island-design-taro@0.0.4
+npm view '@h.w./island-design-taro' version
+npm view '@h.w./island-design-taro@0.1.1'
 ```
 
 ## 版本号怎么选择
 
 版本号遵循 `主版本.次版本.修订版本`，例如 `1.2.3`：
 
-- 修复问题：增加最后一位，例如 `0.0.4` → `0.0.5`。
-- 向下兼容地新增组件或能力：通常增加中间一位，例如 `0.0.5` → `0.1.0`。
+- 修复问题：增加最后一位，例如 `0.1.1` → `0.1.2`。
+- 向下兼容地新增组件或能力：通常增加中间一位，例如 `0.1.2` → `0.2.0`。
 - 存在不兼容改动：增加第一位，例如 `1.2.3` → `2.0.0`。
 
 项目还处于 `0.x` 阶段时，可以根据团队约定使用连续的补丁版本。
@@ -94,14 +94,14 @@ npm view island-design-taro@0.0.4
 确认新版本可以安装：
 
 ```powershell
-pnpm add island-design-taro@0.0.4
+pnpm add '@h.w./island-design-taro@0.1.1'
 ```
 
 然后提交版本号及组件代码：
 
 ```powershell
 git add .
-git commit -m "feat: release island-design-taro 0.0.4"
+git commit -m "feat: release @h.w./island-design-taro 0.1.1"
 git push
 ```
 

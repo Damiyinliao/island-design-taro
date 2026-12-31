@@ -1,11 +1,14 @@
 {
-  "name": "island-design-taro",
+  "name": "@h.w./island-design-taro",
   "version": "0.1.0",
   "description": "Island Design components for Taro Vue.",
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "publishConfig": {
+    "access": "public"
+  },
   "files": [
     "dist",
     "src"

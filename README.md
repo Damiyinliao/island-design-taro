@@ -1,4 +1,4 @@
-﻿# island-design-taro
+﻿# @h.w./island-design-taro
 
 Taro Vue 组件库。查看[组件来源、迁移对照和本地联调步骤](./MIGRATION.md)。
 
@@ -28,7 +28,7 @@ Taro Vue 组件库。查看[组件来源、迁移对照和本地联调步骤](./
 ## 安装
 
 ```bash
-pnpm add island-design-taro
+pnpm add '@h.w./island-design-taro'
 ```
 
 ## 自动按需引入
@@ -43,7 +43,7 @@ pnpm add -D unplugin-vue-components
 
 ```ts
 import Components from 'unplugin-vue-components/vite'
-import IslandDesignTaroResolver from 'island-design-taro/resolver'
+import IslandDesignTaroResolver from '@h.w./island-design-taro/resolver'
 
 export default {
   plugins: [
@@ -82,8 +82,8 @@ IslandDesignTaroResolver({ importStyle: false })
 
 ```ts
 import { createApp } from 'vue'
-import IslandDesignTaro from 'island-design-taro'
-import 'island-design-taro/style.css'
+import IslandDesignTaro from '@h.w./island-design-taro'
+import '@h.w./island-design-taro/style.css'
 
 const app = createApp(App)
 app.use(IslandDesignTaro)
@@ -104,8 +104,8 @@ app.use(IslandDesignTaro)
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { IslandAnimateModal, IslandImage, IslandNavbar, IslandText } from 'island-design-taro'
-import 'island-design-taro/style.css'
+import { IslandAnimateModal, IslandImage, IslandNavbar, IslandText } from '@h.w./island-design-taro'
+import '@h.w./island-design-taro/style.css'
 
 const visible = ref(false)
 const navbarHeight = ref(0)
@@ -115,11 +115,11 @@ const navbarHeight = ref(0)
 也可以按组件路径导入：
 
 ```ts
-import IslandAnimateModal from 'island-design-taro/components/island-animate-modal'
-import IslandImage from 'island-design-taro/components/island-image'
-import IslandNavbar from 'island-design-taro/components/island-navbar'
-import IslandText from 'island-design-taro/components/island-text'
-import 'island-design-taro/style.css'
+import IslandAnimateModal from '@h.w./island-design-taro/components/island-animate-modal'
+import IslandImage from '@h.w./island-design-taro/components/island-image'
+import IslandNavbar from '@h.w./island-design-taro/components/island-navbar'
+import IslandText from '@h.w./island-design-taro/components/island-text'
+import '@h.w./island-design-taro/style.css'
 ```
 
 ## IslandAnimateModal Props

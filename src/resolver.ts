@@ -15,7 +15,7 @@ interface ComponentResolver {
   resolve: (name: string) => ComponentResolveResult | undefined
 }
 
-const packageName = 'island-design-taro'
+const packageName = '@h.w./island-design-taro'
 const stylePath = `${packageName}/style.css`
 const componentPaths = new Map<string, string>(catalog.map(({ name, path }) => [name, path]))
 
